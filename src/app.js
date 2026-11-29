@@ -17,6 +17,7 @@ import { pagesRouter } from './modules/pages/pages.routes.js';
 import { groupsRouter } from './modules/groups/groups.routes.js';
 import { matchingRouter } from './modules/matching/matching.routes.js';
 import { createAccountRouter } from './modules/account/account.routes.js';
+import { createNewsRouter } from './modules/news/news.routes.js';
 import { ic, seal, zstyle } from './views/helpers.js';
 import {
   DIA_ORDEM,
@@ -31,6 +32,7 @@ import {
 import { gmapsBusca, gmapsRota, hasCoords, ZLABEL, ZPOLY } from './domain/map.js';
 import { countLabel } from './domain/filters.js';
 import { fmtFaixa, fmtPace } from './domain/pace.js';
+import { fmtDataNoticia } from './domain/news.js';
 import { fmtDiasCurto, fmtDiasLongo, fmtHora } from './domain/schedule.js';
 
 const require = createRequire(import.meta.url);
@@ -43,6 +45,7 @@ export function createApp({
   beforeErrorHandlers,
   trustProxy = env.TRUST_PROXY,
   rateLimits = createRateLimits(),
+  news,
 } = {}) {
   const app = express();
 
@@ -69,6 +72,7 @@ export function createApp({
     fmtHora,
     fmtDiasCurto,
     fmtDiasLongo,
+    fmtDataNoticia,
     ZPOLY,
     ZLABEL,
     gmapsRota,
@@ -97,6 +101,7 @@ export function createApp({
   app.use(csrfProtection);
   mountRateLimits(app, rateLimits);
   app.use(pagesRouter);
+  app.use(createNewsRouter({ news }));
   app.use(groupsRouter);
   app.use(matchingRouter);
   app.use(createAccountRouter());

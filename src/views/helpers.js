@@ -48,6 +48,7 @@ export function currentNav(path) {
   if (path === '/grupos' || path.startsWith('/grupos/')) return 'grupos';
   if (path === '/zonas') return 'zonas';
   if (path === '/mapa' || path.startsWith('/mapa/')) return 'mapa';
+  if (path === '/noticias' || path.startsWith('/noticias/')) return 'noticias';
   if (path === '/sobre') return 'sobre';
   return '';
 }

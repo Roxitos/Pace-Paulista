@@ -1,0 +1,12 @@
+<%- include('../partials/page-head', {
+  kicker: fmtDataNoticia(noticia.data),
+  title: noticia.titulo,
+  text: noticia.resumo,
+  extra: '<p style="margin-top:16px"><a class="back" href="/noticias">' + ic('back', 'ico-sm') + ' Todas as notícias</a></p>',
+}) %>
+  <div class="wrap"><article class="news-body">
+<% if (noticia.capa) { %>    <figure><img src="<%= noticia.capa.src %>" alt="<%= noticia.capa.alt %>"></figure>
+<% } %><% for (const b of noticia.corpo) { %><% if (b.tipo === 'p') { %>    <p><%= b.texto %></p>
+<% } else if (b.tipo === 'h2') { %>    <h2><%= b.texto %></h2>
+<% } else if (b.tipo === 'img') { %>    <figure><img src="<%= b.src %>" alt="<%= b.alt %>" loading="lazy"><% if (b.legenda) { %><figcaption><%= b.legenda %></figcaption><% } %></figure>
+<% } %><% } %>  </article></div>

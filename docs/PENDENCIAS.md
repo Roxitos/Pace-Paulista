@@ -2,7 +2,7 @@
 
 Riscos aceitos, pendências e perguntas abertas levantadas pelo pipeline. **O Specifier lê este arquivo antes de cada spec** e incorpora (ou responde) os itens do marco. Ao resolver um item, marque `[x]` e cite a spec.
 
-Origem: `001` = [relatório 001](reports/001-scaffold-base.md), `002` = [relatório 002](reports/002-home-estatica.md), `003` = [relatório 003](reports/003-banco-migrations-seed.md), `004` = [relatório 004](reports/004-leitura-banco-home-zonas.md), `005` = [relatório 005](reports/005-busca-filtros.md), `006` = [relatório 006](reports/006-detalhe-grupo.md), `007` = [relatório 007](reports/007-mapa-sobre.md), `008` = [relatório 008](reports/008-encontrar-compatibilidade.md), `010` = [relatório 010](reports/010-criar-conta.md), `016` = [relatório 016](reports/016-filtros-ao-vivo.md), `017` = [relatório 017](reports/017-modal-participar-toasts.md), `022` = [relatório 022](reports/022-dono-exclui-grupo.md), `024` = [relatório 024](reports/024-mapa-real.md).
+Origem: `001` = [relatório 001](reports/001-scaffold-base.md), `002` = [relatório 002](reports/002-home-estatica.md), `003` = [relatório 003](reports/003-banco-migrations-seed.md), `004` = [relatório 004](reports/004-leitura-banco-home-zonas.md), `005` = [relatório 005](reports/005-busca-filtros.md), `006` = [relatório 006](reports/006-detalhe-grupo.md), `007` = [relatório 007](reports/007-mapa-sobre.md), `008` = [relatório 008](reports/008-encontrar-compatibilidade.md), `010` = [relatório 010](reports/010-criar-conta.md), `016` = [relatório 016](reports/016-filtros-ao-vivo.md), `017` = [relatório 017](reports/017-modal-participar-toasts.md), `022` = [relatório 022](reports/022-dono-exclui-grupo.md), `024` = [relatório 024](reports/024-mapa-real.md), `026` = [relatório 026](reports/026-noticias.md).
 
 ## Perguntas de produto em aberto
 - [x] **M3** — Home sem grupos: qual texto/layout de "sem grupos" e estado vazio dos destaques? Hoje: pace omitido, "0 grupos cadastrados", zonas "0 grupos", destaques vazios. (002) — spec 004, P1: mantém o comportamento atual
@@ -148,6 +148,13 @@ Estratégia para trocar os grupos fictícios por reais e mantê-los em dia depoi
 - [ ] Itens relacionados que o Specifier deve avaliar para incluir: `display_name` com caracteres invisíveis (013, Hardener, em "Riscos aceitos"); busca com U+200B gera 0 resultados e chip "Nome: " aparentemente vazio (005, em "Riscos aceitos"); nome do grupo, local e contato com o mesmo problema.
 - [ ] Decisões para a spec: o que remover em silêncio e o que recusar com mensagem (categorias Unicode `Cf`, `Zs` além do espaço comum, U+3164/U+115F/U+1160 e similares); aplicar só na escrita ou também em contas e grupos já gravados; mensagem de erro. A P3 da 023 ("sem lista de caracteres proibidos") deixa de valer para esses caracteres.
 - [x] Prioridade (usuário, 2026-11-18): **depois do M10**.
+
+## Spec 026 — Notícias (M12, antes do M10)
+- [x] Pedido do usuário (2026-11-29): aba "Notícias" para a apresentação de 2026-11-30, sem banco nem admin. — spec 026 (QA aprovado, CA1–CA13): conteúdo em `src/content/noticias.js` (entregue vazio), `/noticias` e `/noticias/:slug`, item no menu e no rodapé.
+- [x] Docs pendentes de OK do usuário: AGENTS §1 (estado atual), §3 (`src/content/`, `modules/news/`, `public/img/noticias/`), §5 (rotas) e MILESTONES (M12). (026) — OK do usuário em 2026-11-29; atualizados
+- [ ] Conteúdo: as matérias estão em `docs/notícias/` (faltam algumas). Quando o usuário avisar que subiu todas, passar para `src/content/noticias.js` e `public/img/noticias/`. (026, usuário)
+- [ ] Ajustes de CSS sugeridos pelo QA: `.news-body figure{margin:0}` (hoje 40 px de margem lateral do navegador) e `overflow-wrap:anywhere` no h1 do detalhe (título sem espaços é cortado). (026, QA)
+- [ ] Riscos aceitos: conteúdo validado só no CI (data inválida → 500 se pular o CI); 404 em `/noticias/x` marca "Notícias" com `aria-current`; imagens sem `width`/`height` (salto de layout); redimensionar as imagens (~1200 px, < 300 KB) ao entrar conteúdo real. (026, Hardener)
 
 ## M10 — Recuperar senha por e-mail (atual, antes do M9)
 - [x] Decisão (usuário, 2026-11-17): escopo é **só recuperar senha**; boas-vindas, confirmação de e-mail e avisos ao dono ficam para depois. Envio por **API HTTP** do provedor com `fetch` nativo (o Render Free bloqueia SMTP). Regras-base em AGENTS §5, §6 "Recuperar senha" e §9.

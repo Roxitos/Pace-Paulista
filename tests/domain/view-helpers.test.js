@@ -10,6 +10,8 @@ describe('currentNav', () => {
     ['/zonas', 'zonas'],
     ['/mapa', 'mapa'],
     ['/mapa/pace-da-oca', 'mapa'],
+    ['/noticias', 'noticias'],
+    ['/noticias/x', 'noticias'],
     ['/sobre', 'sobre'],
     ['/encontrar', ''],
     ['/gruposx', ''],
