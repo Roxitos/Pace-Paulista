@@ -90,6 +90,7 @@ a.pin:focus-visible circle.ring{r:14px;stroke:var(--focus);stroke-width:3;stroke
 .news-empty{margin-block:32px}
 .news-body{max-width:70ch;padding-block:32px;overflow-wrap:anywhere}
 .news-body > * + *{margin-top:16px}
+.news-body p{text-align:justify;hyphens:auto}
 .news-body h2{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:26px;margin-top:28px}
 .news-body img{max-width:100%;height:auto;border-radius:var(--r)}
 .news-body figcaption{color:var(--muted);font-size:14px;margin-top:6px}
