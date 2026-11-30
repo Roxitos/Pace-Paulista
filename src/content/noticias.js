@@ -81,6 +81,7 @@ export const NOTICIAS = [
           'A conclusão das pesquisas e das reportagens é parecida: correr junto torna o hábito mais fácil de manter, mais seguro e mais prazeroso. Quem quer começar pode escolher um grupo perto de casa, conferir nível, público e horário, e ir ao primeiro treino. Neste site, você encontra grupos de São Paulo com essas informações.',
       },
       { tipo: 'p', texto: 'Foto: Divulgação/Freepik' },
+      { tipo: 'p', texto: 'Por Mariana Noronha' },
     ],
   },
   {
@@ -529,6 +530,7 @@ export const NOTICIAS = [
         texto:
           "Os treinos do Let's Hop costumam passar pela Penha, Tatuapé, Mooca, Santa Cecília, Vila Buarque, Barra Funda e Pompeia. Não é necessário fazer inscrição, e a agenda é divulgada no Instagram do grupo.",
       },
+      { tipo: 'p', texto: 'Por Lívia Zaidan' },
     ],
   },
   {
