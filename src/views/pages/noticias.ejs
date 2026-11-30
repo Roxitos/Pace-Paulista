@@ -1,0 +1,22 @@
+<%- include('../partials/page-head', {
+  kicker: 'Notícias',
+  title: 'Notícias',
+  text: 'Novidades do Pace Paulista e da corrida em São Paulo.',
+}) %>
+  <div class="wrap">
+<% if (noticias.length) { %>
+    <div class="news-list">
+<% for (const n of noticias) { %>
+      <article class="panel news-card">
+<% if (n.capa) { %>        <a href="/noticias/<%= encodeURIComponent(n.slug) %>" tabindex="-1" aria-hidden="true"><img src="<%= n.capa.src %>" alt="<%= n.capa.alt %>" loading="lazy"></a>
+<% } %>        <time datetime="<%= n.data %>"><%= fmtDataNoticia(n.data) %></time>
+        <h2><a href="/noticias/<%= encodeURIComponent(n.slug) %>"><%= n.titulo %></a></h2>
+        <p><%= n.resumo %></p>
+        <a class="btn btn-light btn-sm" href="/noticias/<%= encodeURIComponent(n.slug) %>">Ler notícia <%- ic('arrow', 'ico-sm') %></a>
+      </article>
+<% } %>
+    </div>
+<% } else { %>
+    <div class="empty news-empty"><%- ic('run') %><p>Nenhuma notícia publicada ainda.</p><a class="btn btn-primary" href="/grupos">Encontrar grupos</a></div>
+<% } %>
+  </div>

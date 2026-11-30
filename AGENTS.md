@@ -28,6 +28,7 @@ Todo o resto do protótipo (busca, filtros, detalhes, zonas, mapa esquemático, 
 - **v1 no ar desde 2026-11-17**: https://pace-paulista.onrender.com/ (Render Free + Neon Free; ver §10 e `docs/DEPLOY.md`).
 - Marcos **M1–M8 concluídos** (specs 001–021). Produção roda **com os grupos demo** até o M9 (`ALLOW_DEMO_SEED=1`).
 - **M11 — Mapa real** (spec 024, pedido do usuário em 2026-11-25; entrou antes do M10): aba "Mapa" com Leaflet + OpenStreetMap e o ponto de encontro de cada grupo.
+- **M12 — Notícias** (spec 026, pedido do usuário em 2026-11-29; entrou antes do M10): aba "Notícias" com lista e página de cada notícia. Conteúdo **temporário** (apresentação de 2026-11-30) em `src/content/noticias.js`, sem banco nem admin; para tirar do ar, esvaziar o array e apagar as imagens.
 - **Fase atual: M10 — Recuperar senha por e-mail** (decisão do usuário, 2026-11-17; vem antes do M9). Regras em §6 "Recuperar senha" e §9.
 
 ### Fora do escopo (não implementar sem pedido explícito)
@@ -111,6 +112,7 @@ pace-paulista/
 │   ├── lifecycle.js          ← gracefulShutdown: fecha o servidor e o pool no deploy
 │   ├── app.js                ← monta o Express (middlewares, rotas, /healthz, erros); exportado p/ testes
 │   ├── config/env.js         ← lê e valida variáveis de ambiente (zod)
+│   ├── content/noticias.js   ← NOTICIAS: notícias temporárias (M12); formato validado em teste
 │   ├── db/pool.js            ← Pool do pg + helper tx(fn) para transações
 │   ├── domain/
 │   │   ├── constants.js      ← ZONAS, DIAS, NIVEIS, PERIODOS, PACE_FAIXAS (copiar do protótipo)
@@ -119,6 +121,7 @@ pace-paulista/
 │   │   ├── filters.js        ← normaliza a query string dos filtros e monta os chips (o WHERE fica no groups.repo)
 │   │   ├── match.js          ← calcMatch (algoritmo de compatibilidade)
 │   │   ├── map.js            ← ZPOLY, ZLABEL, ZCENTRO e pins do mapa esquemático
+│   │   ├── news.js           ← validateNews, sortNews, findNews, fmtDataNoticia (data em UTC)
 │   │   ├── redirect.js       ← valida o ?next= (só caminhos internos)
 │   │   └── slug.js
 │   ├── modules/
@@ -127,6 +130,7 @@ pace-paulista/
 │   │   ├── groups/           ← groups.routes.js (inclui participar/sair), .service, .repo, .schemas
 │   │   ├── memberships/      ← memberships.service.js, .repo.js, .schemas.js (rotas no groups.routes)
 │   │   ├── matching/         ← matching.routes.js, matching.service.js, matching.schemas.js (usa domain/match.js)
+│   │   ├── news/             ← news.routes.js: createNewsRouter({ news }) (/noticias; sem repo nem service)
 │   │   ├── pages/            ← pages.routes.js, pages.service.js (home, zonas, mapa, sobre, /api/mapa/:slug)
 │   │   └── email/            ← M10 (a criar): email.service.js — sendEmail() via fetch na API do provedor;
 │   │                            em dev/teste, transporte em memória/console (ver §6 "Recuperar senha")
@@ -149,9 +153,10 @@ pace-paulista/
 │       │                        page-head, track-deco, form-errors, filter-options, search-chips,
 │       │                        search-results, match-card, map-detail
 │       └── pages/            ← home, grupos, grupo-detalhe, zonas, mapa, encontrar, grupo-novo,
-│                                meus, sobre, conta-entrar, conta-criar, csrf (sessão expirada), 404, 500
+│                                meus, sobre, noticias, noticia, conta-entrar, conta-criar, csrf (sessão expirada), 404, 500
 ├── public/
 │   ├── favicon.svg
+│   ├── img/noticias/         ← imagens das notícias (nome com a caixa exata: o Render é Linux)
 │   ├── css/app.css           ← CSS do protótipo extraído (ver §8)
 │   └── js/                   ← módulos ES, sem bundler
 │       ├── ui.js             ← compartilhado: ic() (cópia do P), toast(), isPlainClick()
@@ -272,6 +277,8 @@ URLs reais (sem `#hash`). Todas em português, iguais às do protótipo onde pos
 | `/mapa` e `/mapa/:slug` | — | `PageMapa` | `:slug` pré-seleciona o grupo. Aba "Mapa" no menu. Com JS: mapa real (Leaflet/OSM); sem JS: esquema SVG |
 | `/encontrar` | — | `PageEncontrar` | Formulário de compatibilidade via **query string** (GET, como `/grupos`; spec 008). Sem respostas → form vazio; respostas inválidas → 422 com o form preenchido; válidas → resultados calculados no servidor. Nada é salvo |
 | `/meus` | ✅ | `PageMeus` | Grupos em que entrei + grupos que cadastrei + "Conta e dados" |
+| `/noticias` | — | novo (spec 026) | Mais recente primeiro. Aba "Notícias" entre "Mapa" e "Sobre" e link no rodapé. Lista vazia: "Nenhuma notícia publicada ainda." |
+| `/noticias/:slug` | — | novo (spec 026) | 404 se o slug não existir |
 | `/sobre` | — | `PageSobre` | Atualizar "Status do protótipo": banco e login viram **ATIVO** |
 | `/conta/entrar` | só deslogado | novo | Aceita `?next=/caminho` (validar: só caminhos internos começando com `/`) |
 | `/conta/criar` | só deslogado | novo | |
