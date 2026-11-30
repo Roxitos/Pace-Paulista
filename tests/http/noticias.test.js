@@ -35,14 +35,15 @@ const news = [
 const get = (url, list = news) => request(createApp({ news: list })).get(url);
 
 describe('GET /noticias', () => {
-  it('lista da mais recente para a mais antiga, com data, link e capa opcional (CA1)', async () => {
+  it('lista da mais recente para a mais antiga, com link e capa opcional, sem data (CA1)', async () => {
     const res = await get('/noticias');
     expect(res.status).toBe(200);
     const t = res.text;
     expect(t).toContain('<title>Notícias · Pace Paulista</title>');
     expect(t.indexOf('Notícia recente')).toBeLessThan(t.indexOf('Notícia do meio'));
     expect(t.indexOf('Notícia do meio')).toBeLessThan(t.indexOf('Notícia antiga'));
-    expect(t).toContain('<time datetime="2026-11-29">29 de novembro de 2026</time>');
+    expect(t).not.toContain('<time');
+    expect(t).not.toContain('novembro de 2026');
     expect(t).toContain('<a href="/noticias/recente">Notícia recente</a>');
     expect(t).toContain('Resumo recente.');
     expect(t).toContain('Ler notícia');
@@ -72,13 +73,13 @@ describe('GET /noticias', () => {
 });
 
 describe('GET /noticias/:slug', () => {
-  it('mostra título, data, resumo, voltar e os blocos na ordem (CA3)', async () => {
+  it('mostra título, resumo, voltar e os blocos na ordem (CA3)', async () => {
     const res = await get('/noticias/recente');
     expect(res.status).toBe(200);
     const t = res.text;
     expect(t).toContain('<title>Notícia recente · Pace Paulista</title>');
     expect(t).toContain('<h1 class="display">Notícia recente</h1>');
-    expect(t).toContain('29 de novembro de 2026');
+    expect(t).not.toContain('novembro de 2026');
     expect(t).toContain('Resumo recente.');
     expect(t).toMatch(/<a class="back" href="\/noticias">[\s\S]*Todas as notícias/);
     const ordem = [

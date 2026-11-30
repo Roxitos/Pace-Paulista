@@ -9,8 +9,7 @@
 <% for (const n of noticias) { %>
       <article class="panel news-card">
 <% if (n.capa) { %>        <a href="/noticias/<%= encodeURIComponent(n.slug) %>" tabindex="-1" aria-hidden="true"><img src="<%= n.capa.src %>" alt="<%= n.capa.alt %>" loading="lazy"></a>
-<% } %>        <time datetime="<%= n.data %>"><%= fmtDataNoticia(n.data) %></time>
-        <h2><a href="/noticias/<%= encodeURIComponent(n.slug) %>"><%= n.titulo %></a></h2>
+<% } %>        <h2><a href="/noticias/<%= encodeURIComponent(n.slug) %>"><%= n.titulo %></a></h2>
         <p><%= n.resumo %></p>
         <a class="btn btn-light btn-sm" href="/noticias/<%= encodeURIComponent(n.slug) %>">Ler notícia <%- ic('arrow', 'ico-sm') %></a>
       </article>
